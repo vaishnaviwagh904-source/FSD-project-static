@@ -1,0 +1,105 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Cursor Coordinate</title>
+
+<style>
+#coord{
+    position:absolute;
+    font-size:12px;
+    background:red;
+    padding:2px;
+    pointer-events:none;
+    transition: 0.5s;
+}
+</style>
+
+</head>
+<body>
+
+<div id="coord"></div>
+
+<script>
+
+document.addEventListener("mousemove", function(e){
+
+    let x = e.pageX;
+    let y = e.pageY;
+
+    let box = document.getElementById("coord");
+
+    box.innerHTML = "(" + x + "," + y + ")";
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+
+});
+
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cursor Draw Line</title>
+
+<style>
+body{
+    margin:0;
+}
+
+#coord{
+    position:absolute;
+    font-size:30px;
+    background:rgb(114, 114, 66);
+    padding:2px;
+    pointer-events:none;
+}
+
+canvas{
+    border:1px solid rgb(142, 44, 44);
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<div id="coord"></div>
+
+<script>
+
+let canvas = document.getElementById("canvas");
+let ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let prevX = 0;
+let prevY = 0;
+
+document.addEventListener("mousemove", function(e){
+
+    let x = e.pageX;
+    let y = e.pageY;
+
+    let box = document.getElementById("coord");
+
+    box.innerHTML = "(" + x + "," + y + ")";
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+
+    ctx.beginPath();
+    ctx.moveTo(prevX, prevY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+
+    prevX = x;
+    prevY = y;
+
+});
+
+</script>
+
+</body>
+</html>

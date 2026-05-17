@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .coord{
+            position: absolute;
+
+            font-size: 12px;
+
+            color: red;
+
+        }
+    </style>
+</head>
+<body>
+    <!-- <h2>Move your cursor on the page</h2>
+    <p id="position">Cursor position:</p> -->
+    
+    <!-- <button onclick="show()" class="mt-4" >Indian to doller</button>
+    <button onclick="show1()" class="mt-4" >Doller to Indian</button>
+    <input type="number" id="myinput">
+    <p id="showdetails">Here show</p> -->
+    <script>
+
+        document.addEventListener("mousemove", function(event){
+            let x=event.pageX;
+            let y=event.pageY;
+
+            let coord=document.createElement("div");
+
+            coord.className="coord";
+            coord.innerHTML="("+ x +"," + y + ")";
+            coord.style.left=x + " px ";
+            coord.style.top=y + " px ";
+
+            document.body.appendChild(coord);
+        });
+        
+        // document.addEventListener("mousemove", function(event){
+        //     var x=event.clientX;
+        //     var y=event.clientY;
+
+
+        //     document.getElementById("position").innerHTML="Cursor position: X = "+ x +" , Y = "+y;
+        // })
+        // function show(){
+        //     var str=parseFloat(document.getElementById("myinput").value);
+        //     var result=str*0.011;
+        //     document.getElementById("showdetails").innerHTML=result;
+
+        // }
+        // function show1(){
+        //     var str=parseFloat(document.getElementById("myinput").value);
+        //     var result=str*93.89;
+        //     document.getElementById("showdetails").innerHTML=result;
+        // }
+        
+    </script>
+</body>
+</html>
